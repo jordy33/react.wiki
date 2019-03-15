@@ -14,5 +14,15 @@ node -v
 ```
 You should get something like
 ```
-v10.15.3``
+v10.15.3
+```
 
+4. Update Your npm Version
+As one last step for good measure, we'll update your version of npm.
+
+Node.js always ships with a specific version of npm - Node.js doesn't (and shouldn't!) automatically update npm. The npm releases aren't synced with Node.js releases. Because of this, there's almost always a newer version of npm than the one that is installed by default with a given version of Node.
+
+To easily update your version of npm, you can run the following command:
+```
+sudo npm install npm --global 
+```
