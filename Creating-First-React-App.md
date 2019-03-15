@@ -8,7 +8,7 @@ npx create-react-app my-app
 
 It will create a directory called my-app inside the current folder.
 Inside that directory, it will generate the initial project structure and install the transitive dependencies:
-
+```
 my-app
 ├── README.md
 ├── node_modules
@@ -26,7 +26,7 @@ my-app
     ├── index.js
     ├── logo.svg
     └── serviceWorker.js
-
+```
 No configuration or complicated folder structures, just the files you need to build your app.
 Once the installation is done, you can open your project folder:
 
