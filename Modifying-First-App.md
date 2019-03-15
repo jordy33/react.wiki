@@ -8,7 +8,7 @@ Open Pycharm
 4. Modify something in the 
 ```
  <p>
-            Edit <code>src/App.js</code> and save to reload.
+  Edit <code>src/App.js</code> and save to reload.
  </p>
 ```
 5. Save the file
