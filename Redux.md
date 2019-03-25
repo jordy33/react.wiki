@@ -89,3 +89,38 @@ function Counter(props){
 export default Counter;
 ```
 
+### Pass data from component to component using props
+Edit Counter.js
+```
+import React from 'react';
+
+function Counter(props){
+    return(
+        <div>
+            <h1>I'm a counter</h1>
+            <p>Count: {props.count}</p>
+            <button>increment</button>
+        </div>
+    )
+}
+
+export default Counter;
+```
+Edit App.js
+```
+import React, { Component } from 'react';
+import './App.css';
+import Counter from './Counter'
+
+class App extends Component {
+  render() {
+    return (
+      <div className="App">
+        <Counter count="5"/>
+      </div>
+    );
+  }
+}
+
+export default App;
+```
