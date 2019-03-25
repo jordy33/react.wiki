@@ -124,3 +124,12 @@ class App extends Component {
 
 export default App;
 ```
+
+At this point all the data is passing using React
+```
+I'm a counter
+Count: 5
+
+increment
+```
+
