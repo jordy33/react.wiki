@@ -74,7 +74,7 @@ function Counter(props){
 export default Counter;
 ```
 
-#Edit App.js
+### Edit App.js
 ```
 import React from 'react';
 
