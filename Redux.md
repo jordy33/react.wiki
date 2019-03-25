@@ -1,3 +1,4 @@
+
 ### Redux
 
 Concepts:
@@ -15,6 +16,7 @@ Some things are managed in the store and some are managed globally
 In React every single component has it’s own state and that the only way to pass down data from parent components into child components are props. This functions extremely well, but it also gets extremely messy when for example we have two components that don’t have a direct parent-child relationship but they both depend on the same data.
 
 Basically props are used to pass data from component to component.
+The state makes the React components interactive. You can read and write state, whereas props are read-only. Once the state changes, the component renders again. In addition, state can be passed as props to child components too.
 
 ### Create app
 ```
