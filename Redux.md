@@ -138,9 +138,80 @@ increment
 
 We have a component:
 1. When we click the button in the component that says Increment We are going to create an action. 
-2. Then we are to dispatch the action to what we call the store 
+2. Then we are to dispatch the action to what we call the Store
 3. Then the Store will run through the reducer. 
 4. Then The reducer is going to change the state of the component 
+
+(One way flow)
+
+### Step 1: Setting the Store and default data
+
+1. Go to the Counter.js and import connect from React-Redux, to help connect React and Redux
+```
+import {connect} from 'react-redux'
+``` 
+2. We need a function that will map anything from the state to props: mapStateToProps
+
+Component->Store->State
+Update the code Counter.js
+```
+import React from 'react';
+import {connect} from 'react-redux'
+function Counter(props){
+    return(
+        <div>
+            <h1>I'm a counter</h1>
+            <p>Count: {props.count}</p>
+            <button>increment</button>
+        </div>
+    )
+}
+
+function mapStateToProps(state){
+    console.log('mapStateToProps',state)
+    return{
+        count:state.count
+    }
+}
+export default connect(mapStateToProps)(Counter);
+```
+
+Function connect will connect mapStateToProps with the component. It's the connector.
+How os built: We Call function connect and will pass in mapStateToProps and then will immediately call what comes out of that.
+
+connect(mapStateToProps)(Counter) --> This will create a new component (Counter) that hooks this function right here with our component and we export
+
+Now our counter is different because is wrapped in something else.
+
+The link between components:
+
+mapStateToProps --> Connect --> Counter
+That will produce an Error:
+```
+Error.. Could not find "store" in the context of "Connect(Counter)"
+To Fix Pass a custom React context provider to <Provider> and the corresponding React context consumer to Connect(Counter) in connect options.
+```
+To Fix it. First we are going to Create Our Store
+### Creating Store
+1. Create folder inside src named store. 
+2. Create file index.js (Here we are going to create the Redux store) This is where the reducer lives
+The Reducer and the Store works all together
+
+`const` means that the identifier can’t be reassigned
+
+This will setup the default state for our Application
+```
+import {createStore} from 'redux'
+
+//Find The state of our application
+
+const initialState = {
+    count:3
+};
+
+```
+
+
 
 
 
