@@ -197,18 +197,11 @@ To Fix it. First we are going to Create Our Store
 2. Create file index.js (Here we are going to create the Redux store) This is where the reducer lives
 The Reducer and the Store works all together
 
-`const` means that the identifier can’t be reassigned
 
-This will setup the default state for our Application
 ```
-import {createStore} from 'redux'
-
-//Find The state of our application
-
-const initialState = {
-    count:3
-};
-
+Then we need to create the reducer. 
+The reducer it's a function.
+The reducer takes to arguments: State and Action
 ```
 
 
