@@ -132,4 +132,6 @@ Count: 5
 
 increment
 ```
-https://github.com/jordy33/react/blob/master/intro/02-diagram.png
+
+![](https://github.com/jordy33/react/blob/master/intro/02-diagram.png?raw=true)
+
