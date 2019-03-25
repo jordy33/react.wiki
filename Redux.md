@@ -58,9 +58,34 @@ export default App;
 
 This should give us a nice blank app
 
-### Create a New Component
+### Create a New Pure functional Component
 Go to the src Directory and create a file Counter.js
 ```
+import React from 'react';
 
+function Counter(props){
+    return(
+        <div>
+            <h1>I'm a counter</h1>
+        </div>
+    )
+}
+
+export default Counter;
+```
+
+#Edit App.js
+```
+import React from 'react';
+
+function Counter(props){
+    return(
+        <div>
+            <h1>I'm a counter</h1>
+        </div>
+    )
+}
+
+export default Counter;
 ```
 
