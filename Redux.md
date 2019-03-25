@@ -12,6 +12,10 @@ Imagine a Login Form and this information want to use it across the pages. If th
 
 Some things are managed in the store and some are managed globally
 
+In React every single component has it’s own state and that the only way to pass down data from parent components into child components are props. This functions extremely well, but it also gets extremely messy when for example we have two components that don’t have a direct parent-child relationship but they both depend on the same data.
+
+Basically props are used to pass data from component to component.
+
 ### Create app
 ```
 npx create-react-app reduxtest
@@ -50,5 +54,11 @@ class App extends Component {
 export default App;
 ```
 
-This should give us an empty page
+This should give us a nice blank app
+
+### Create a New Component
+Go to the src Directory and create a file Counter.js
+```
+
+```
 
