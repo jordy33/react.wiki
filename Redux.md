@@ -132,6 +132,15 @@ Count: 5
 
 increment
 ```
+### Basic Flow Redux
 
 ![](https://github.com/jordy33/react/blob/master/intro/02-diagram.png?raw=true)
+
+We have a component:
+1. When we click the button in the component that says Increment We are going to create an action. 
+2. Then we are to dispatch the action to what we call the store 
+3. Then the Store will run through the reducer. 
+4. Then The reducer is going to change the state of the component 
+
+
 
