@@ -336,3 +336,8 @@ const counterReducer = (state=initialState,action) => {
 }
 ```
 
+So the flow it will be:
+1. We start with a brand new object
+2. Copy all the values out of the state to this brand new object
+3. And then the third object is the new state of the object
+
