@@ -144,6 +144,8 @@ We have a component:
 
 (One way flow)
 
+Redux doesn't have a Dispatcher or support many stores. Instead, there is just a single store with a single root reducing function. As your app grows, instead of adding stores, you split the root reducer into smaller reducers independently operating on the different parts of the state tree.
+
 ### Step 1: Setting the Store and default data
 
 1. Go to the Counter.js and import connect from React-Redux, to help connect React and Redux
@@ -212,72 +214,94 @@ Then we need to create the reducer.
 The reducer it's a function.
 The reducer takes to arguments: State and Action
 ```
-import {createStore} from 'redux'
-
-//Find The state of our application
-
 const initialState = {
-    count:3
+    count:8
 };
 
-const reducer = (state,action) => {
+const counterReducer = (state=initialState,action) => {
     console.log('reducer running',action);
     return state;
+
 }
+
+export default counterReducer;
+
 ```
 We have to assign the first time that run the initial state
-```
-const initialState = {
-    count:3
-};
-const reducer = (state=initialState,action) => {
-    console.log('reducer running',action);
-    return state;
-}
-```
+
 This will assign the first run the state of the application
 Any subsequent will be passing the state (that it will be changing)
 
 
 Son now we are going to create the store.
 We create Store using the function Create Store that will import from Redux
+We have to modify src/index.js
 ```
-const store = createStore(reducer);
+import React from 'react';
+import ReactDOM from 'react-dom';
+import './index.css';
+import App from './App';
+import * as serviceWorker from './serviceWorker';
+import { Provider } from 'react-redux';
+import { createStore } from 'redux'
+import counterReducer from './store';
+
+const store = createStore(counterReducer);
+
+ReactDOM.render((
+  <Provider store={store}>
+      <App />
+  </Provider>
+), document.getElementById('root'));
 ```
-And will pass the reducer
-An then will export the store
+### Creating an action and Dispatching
+
+So the reducer can run and we can change the data and therefore the component updated
+1. We need to create a function mapDispatchToProps(dispatch)
+2. The dispatch parameter is the dispatcher from Redux
+3. We want to return in the json onIncrementClick a function
+
+Edit Counter.js
 ```
-import {createStore} from 'redux'
-
-//Find The state of our application
-
-const initialState = {
-    count:3
-};
-
-const reducer = (state=initialState,action) => {
-    console.log('reducer running',action);
-    return state;
+import React from 'react';
+import {connect} from 'react-redux'
+function Counter(props){
+    console.log('render',props);
+    return(
+        <div>
+            <h1>I'm a counter</h1>
+            <p>Count: {props.count}</p>
+            <button onClick={props.onIncrementClick}>increment</button>
+        </div>
+    )
 }
-const store = createStore(reducer);
 
-export default store;
-```
-This are the basic steps to create a Basic Store. At this time there is no way to changing data
+function mapStateToProps(state){
+    console.log('mapStateToProps',state)
+    return{
+        count:state.count
+    }
+}
 
-Now we go to App.js and will import the store
+function mapDispatchToProps(dispatch){
+    return{
+        onIncrementClick: ()=> {
+            console.log('clicking')
+        }
+    }
 
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(Counter);
 ```
-import store from './store/'
+We used the mapDispatchToProps to make events work in the component
+Now We have to create an action to get into the flow
+ 
+In Redux Action are objects that have a property called type. They can have another properties as well.
+But they MUST have a property called type. You need type because you are going to use into the reducer to determine what kind of action actually is. So we define an action and dispatch it.
 ```
-This will grab the index.js from the store folder
-Will substitute this line
-```
-     <Counter count="5"/>
-```
-with
-```
-     <Counter store={store}/>
+ const action = {type : 'INCREMENT'}
+ dispatch(action);
 ```
 
 
