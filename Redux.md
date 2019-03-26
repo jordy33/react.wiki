@@ -304,4 +304,35 @@ But they MUST have a property called type. You need type because you are going t
  dispatch(action);
 ```
 
+The Flow is the following:
+
+1. We are going to click the component
+2. Its gonna create an action
+3. Dispatch it
+4. Run into the reducer
+5. In the reducer you look the action type and then decide what you going to do. Is common to do switch.
+
+```
+const counterReducer = (state=initialState,action) => {
+    console.log('reducer running',action);
+    switch (action.type){
+        case 'INCREMENT':
+    }
+    return state;
+
+}
+```
+We want to return a brand new state object using a fancy feature of javascript called Object to sign.
+We are passing a brand new object and then the state and the third object that will be the state of the object plus one.
+```
+const counterReducer = (state=initialState,action) => {
+    console.log('reducer running',action);
+    switch (action.type){
+        case 'INCREMENT':
+            return Object.assign({},state,{count:state.count+1});
+    }
+    return state;
+
+}
+```
 
