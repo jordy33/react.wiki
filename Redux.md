@@ -330,14 +330,78 @@ const counterReducer = (state=initialState,action) => {
     switch (action.type){
         case 'INCREMENT':
             return Object.assign({},state,{count:state.count+1});
+        default:
+            return state;
     }
-    return state;
-
 }
 ```
 
 So the flow it will be:
 1. We start with a brand new object
 2. Copy all the values out of the state to this brand new object
-3. And then the third object is the new state of the object
+3. And then the third object will override the state with state.count plus one
+
+### Adding Decrement: Edit reducer
+Edit Store/index.js
+```
+const initialState = {
+    count:1
+};
+
+const counterReducer = (state=initialState,action) => {
+    console.log('reducer running',action);
+    switch (action.type){
+        case 'INCREMENT':
+            return Object.assign({},state,{count:state.count+1});
+        case 'DECREMENT':
+            return Object.assign({},state,{count:state.count-1});
+        default:
+            return state;
+    }
+}
+
+export default counterReducer;
+
+```
+### Edit counter.js
+```
+import React from 'react';
+import {connect} from 'react-redux'
+function Counter(props){
+    console.log('render',props);
+    return(
+        <div>
+            <h1>I'm a counter</h1>
+            <p>Count: {props.count}</p>
+            <button onClick={props.onIncrementClick}>increment</button>
+            <button onClick={props.onDecrementClick}>decrement</button>
+        </div>
+    )
+}
+
+function mapStateToProps(state){
+    console.log('mapStateToProps',state)
+    return{
+        count:state.count
+    }
+}
+
+function mapDispatchToProps(dispatch){
+    return{
+        onIncrementClick: ()=> {
+            console.log('clicking')
+            const action = {type : 'INCREMENT'}
+            dispatch(action);
+        },
+        onDecrementClick: ()=> {
+            console.log('clicking')
+            const action = {type : 'DECREMENT'}
+            dispatch(action);
+        },
+    }
+
+}
+
+export default connect(mapStateToProps, mapDispatchToProps)(Counter);
+```
 
