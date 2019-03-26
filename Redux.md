@@ -197,14 +197,87 @@ To Fix it. First we are going to Create Our Store
 2. Create file index.js (Here we are going to create the Redux store) This is where the reducer lives
 The Reducer and the Store works all together
 
-
+This will setup the default state for our Application
 ```
+import {createStore} from 'redux'
+
+//Find The state of our application
+
+const initialState = {
+    count:3
+};
+```
+
 Then we need to create the reducer. 
 The reducer it's a function.
 The reducer takes to arguments: State and Action
 ```
+import {createStore} from 'redux'
+
+//Find The state of our application
+
+const initialState = {
+    count:3
+};
+
+const reducer = (state,action) => {
+    console.log('reducer running',action);
+    return state;
+}
+```
+We have to assign the first time that run the initial state
+```
+const initialState = {
+    count:3
+};
+const reducer = (state=initialState,action) => {
+    console.log('reducer running',action);
+    return state;
+}
+```
+This will assign the first run the state of the application
+Any subsequent will be passing the state (that it will be changing)
 
 
+Son now we are going to create the store.
+We create Store using the function Create Store that will import from Redux
+```
+const store = createStore(reducer);
+```
+And will pass the reducer
+An then will export the store
+```
+import {createStore} from 'redux'
 
+//Find The state of our application
+
+const initialState = {
+    count:3
+};
+
+const reducer = (state=initialState,action) => {
+    console.log('reducer running',action);
+    return state;
+}
+const store = createStore(reducer);
+
+export default store;
+```
+This are the basic steps to create a Basic Store. At this time there is no way to changing data
+
+Now we go to App.js and will import the store
+
+```
+import store from './store/'
+```
+This will grab the index.js from the store folder
+Will substitute this line
+```
+     <Counter count="5"/>
+```
+with
+```
+     <Counter store={store}/>
+```
 
 
