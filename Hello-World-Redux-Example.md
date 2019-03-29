@@ -15,8 +15,7 @@ Let us understand how the react-redux works through the below diagram
 
 6. REDUCER − Only way to change app state, accept state and action, and returns updated state. Changes to the state are made through pure functions called reducers. Reducers take the previous state and an action, and return the next state.
 
-```
-```
+
 
 [Redux Dev Tools](https://github.com/reduxjs/redux-devtools/blob/master/docs/Walkthrough.md#manual-integration)
 
@@ -25,5 +24,29 @@ Chrome React Developer Tools
 ### Step 1 (Create App)
 ```
 npx create-react-app helloworld
+npm install npm install redux@^2.0.0
+npm install react-redux
 ```
-Edit Entry Point:index.js
+
+### 1. STORE Definition Edit Entry Point:/src/index.js
+
+```
+import React from 'react'
+import { render } from 'react-dom'
+import { Provider } from 'react-redux'
+import { createStore } from 'redux';
+import reducer from '../src/reducer/index'
+import App from '../src/App'
+import './index.css';
+
+const store = createStore(
+   reducer,
+   window.__REDUX_DEVTOOLS_EXTENSION__ && 
+   window.__REDUX_DEVTOOLS_EXTENSION__()
+)
+render(
+   <Provider store = {store}>
+      <App />
+   </Provider>, document.getElementById('root')
+)
+```
