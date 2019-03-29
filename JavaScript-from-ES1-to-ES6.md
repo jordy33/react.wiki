@@ -39,7 +39,7 @@ Using Arrow Functions
 There are a variety of syntaxes available in arrow functions, of which MDN has a thorough list. We’ll cover the common ones here to get you started. Let’s compare how ES5 code with function expressions can now be written in ES6 using arrow functions.
 
 Basic Syntax with Multiple Parameters (from MDN)
-
+```
 // ES5
 var multiplyES5 = function(x, y) {
   return x * y;
@@ -47,3 +47,4 @@ var multiplyES5 = function(x, y) {
 
 // ES6
 const multiplyES6 = (x, y) => { return x * y };
+```
