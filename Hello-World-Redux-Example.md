@@ -15,6 +15,10 @@ Let us understand how the react-redux works through the below diagram
 
 6. REDUCER − Only way to change app state, accept state and action, and returns updated state. Changes to the state are made through pure functions called reducers. Reducers take the previous state and an action, and return the next state.
 
+The connect() function connects a React component to a Redux store.
+
+It provides its connected component with the pieces of the data it needs from the store, and the functions it can use to dispatch actions to the store.
+
 ### Installing Development tools
 
 [Redux Dev Tools](https://github.com/reduxjs/redux-devtools/blob/master/docs/Walkthrough.md#manual-integration)
