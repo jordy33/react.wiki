@@ -15,7 +15,7 @@ Let us understand how the react-redux works through the below diagram
 
 6. REDUCER − Only way to change app state, accept state and action, and returns updated state. Changes to the state are made through pure functions called reducers. Reducers take the previous state and an action, and return the next state.
 
-
+### Installing Development tools
 
 [Redux Dev Tools](https://github.com/reduxjs/redux-devtools/blob/master/docs/Walkthrough.md#manual-integration)
 
@@ -28,7 +28,7 @@ npm install npm install redux@^2.0.0
 npm install react-redux
 ```
 
-### 1. STORE Definition Edit Entry Point:/src/index.js
+### 1. STORE and PROVIDER Definition Edit Entry Point:/src/index.js
 
 ```
 import React from 'react'
@@ -49,4 +49,47 @@ render(
       <App />
    </Provider>, document.getElementById('root')
 )
+```
+### 2. Container Definition: Create /src/container/counterContainer.js
+```
+import { connect } from 'react-redux'
+import Counter from '../component/counter'
+import { increment, decrement, reset } from '../actions';
+
+const mapStateToProps = (state) => {
+   return {
+      counter: state
+   };
+};
+const mapDispatchToProps = (dispatch) => {
+   return {
+      increment: () => dispatch(increment()),
+      decrement: () => dispatch(decrement()),
+      reset: () => dispatch(reset())
+   };
+};
+export default connect(mapStateToProps, mapDispatchToProps)(Counter);
+```
+
+### Create component Create: /src/component/counter.js
+```
+import React, { Component } from 'react';
+class Counter extends Component {
+   render() {
+      const {counter,increment,decrement,reset} = this.props;
+      return (
+         <div className = "App">
+            <div>{counter}</div>
+            <div>
+               <button onClick = {increment}>INCREMENT BY 1</button>
+            </div>
+            <div>
+               <button onClick = {decrement}>DECREMENT BY 1</button>
+            </div>
+            <button onClick = {reset}>RESET</button>
+         </div>
+      );
+   }
+}
+export default Counter;
 ```
