@@ -1,7 +1,7 @@
 ### Redux Hello World
 
 Let us understand how the react-redux works through the below diagram
-
+![](https://github.com/jordy33/react/blob/master/intro/react_redux_work.jpg?raw=true)
 ```
 ```
 
