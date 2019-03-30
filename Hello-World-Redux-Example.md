@@ -11,9 +11,13 @@ Let us understand how the react-redux works through the below diagram
 
 4. COMPONENT − User interacts through view component
 
-5. ACTIONS − Causes a change in store, it may or may not change the state of your app
+5. ACTIONS − Causes a change in store, it may or may not change the state of your app. Action creators are responsible for creating an action
 
-6. REDUCER − Only way to change app state, accept state and action, and returns updated state. Changes to the state are made through pure functions called reducers. Reducers take the previous state and an action, and return the next state.
+6. REDUCER − Only way to change app state, accept state and action, and returns updated state. Changes to the state are made through pure functions called reducers. Reducers take the previous state and an action, and return the next state. Reducers specify how the application’s state changes in response to actions sent to the store. Actions only describe the fact that something happened, but don’t describe how the application’s state changes.The reducer is a pure function that takes the previous state and an action, and returns the next state. 
+Two important points about reducers:
+
+-It does not mutate the state ❕
+-The previous state is returned in the default case
 
 The connect() function connects a React component to a Redux store.
 
@@ -40,60 +44,74 @@ import { render } from 'react-dom'
 import { Provider } from 'react-redux'
 import { createStore } from 'redux';
 import reducer from '../src/reducer/index'
-import App from '../src/App'
+import Counter from './components/counter'
 import './index.css';
 
 const store = createStore(
    reducer,
-   window.__REDUX_DEVTOOLS_EXTENSION__ && 
+   window.__REDUX_DEVTOOLS_EXTENSION__ &&
    window.__REDUX_DEVTOOLS_EXTENSION__()
 )
 render(
    <Provider store = {store}>
-      <App />
+      <Counter />
    </Provider>, document.getElementById('root')
 )
 ```
-### 2. Container Definition: Create /src/container/counterContainer.js
+### 2. Container, Component & Action Creators Definition & connect to store: Create /src/component/counter.js
 ```
+import React, { Component } from 'react';
 import { connect } from 'react-redux'
-import Counter from '../component/counter'
-import { increment, decrement, reset } from '../actions';
+import './counter.css';
 
+// Component Definition
+class Counter extends Component {
+   render() {
+      return (
+         <div className = "App">
+            <div>Count: {this.props.counter}</div>
+            <div>
+               <button onClick = {this.props.incrementCounter}>INCREMENT BY 1</button>
+            </div>
+            <div>
+               <button onClick = {this.props.decrementCounter}>DECREMENT BY 1</button>
+            </div>
+            <button onClick = {this.props.resetCounter}>RESET</button>
+         </div>
+      );
+   }
+}
+
+// Action creators are functions that create actions
+function ActionCreatorIncrement() {
+   return {
+      type: 'INCREMENT'
+   }
+}
+function ActionCreatorDecrement() {
+   return {
+      type: 'DECREMENT'
+   }
+}
+function ActionCreatorReset() {
+   return { type: 'RESET' }
+}
+
+// Container Definition
 const mapStateToProps = (state) => {
    return {
       counter: state
    };
 };
+
 const mapDispatchToProps = (dispatch) => {
    return {
-      increment: () => dispatch(increment()),
-      decrement: () => dispatch(decrement()),
-      reset: () => dispatch(reset())
+      incrementCounter: () => dispatch(ActionCreatorIncrement()),
+      decrementCounter: () => dispatch(ActionCreatorDecrement()),
+      resetCounter: () => dispatch(ActionCreatorReset())
    };
 };
-export default connect(mapStateToProps, mapDispatchToProps)(Counter);
-```
+// End of Container Definition
 
-### Create component Create: /src/component/counter.js
-```
-import React, { Component } from 'react';
-class Counter extends Component {
-   render() {
-      const {counter,increment,decrement,reset} = this.props;
-      return (
-         <div className = "App">
-            <div>{counter}</div>
-            <div>
-               <button onClick = {increment}>INCREMENT BY 1</button>
-            </div>
-            <div>
-               <button onClick = {decrement}>DECREMENT BY 1</button>
-            </div>
-            <button onClick = {reset}>RESET</button>
-         </div>
-      );
-   }
-}
-export default Counter;
+export default connect(mapStateToProps, mapDispatchToProps)(Counter);
 ```
