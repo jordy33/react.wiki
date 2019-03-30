@@ -7,7 +7,7 @@ Let us understand how the react-redux works through the below diagram
 
 2. PROVIDER − The Provider makes the Redux store available to any nested components that have been wrapped in the connect() function. 
 
-3. CONTAINER − Get apps state & provide it as a prop to components. Containers receive app state updates and dispatch actions.
+3. CONTAINER − Containers receive app state updates and dispatch actions.
 
 4. COMPONENT − User interacts through view component
 
@@ -114,4 +114,16 @@ const mapDispatchToProps = (dispatch) => {
 // End of Container Definition
 
 export default connect(mapStateToProps, mapDispatchToProps)(Counter);
+```
+### 3. Reducer: Create /src/reducer/index.js
+```
+const reducer = (state = 0, action) => {
+   switch (action.type) {
+      case 'INCREMENT': return state + 1
+      case 'DECREMENT': return state - 1
+      case 'RESET' : return 0
+      default: return state
+   }
+}
+export default reducer;
 ```
